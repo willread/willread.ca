@@ -1,6 +1,7 @@
 "use client";
 
-import { CSSProperties, useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { CSSProperties, useCallback, useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react";
+import { createPortal } from "react-dom";
 import { useRouter } from "next/navigation";
 import { toHref } from "@/lib/dos";
 import { useCommandQueue } from "@/lib/command-queue";
@@ -38,14 +39,17 @@ export default function GotyApp({ slugPath, fileName, data }: Props) {
   const launch = useCallback(() => setOpen(true), []);
   const close = useCallback(() => setOpen(false), []);
 
+  const screen = (
+    <GotyScreen open={open} onExit={close} exitHref={toHref(slugPath)} title={fileName} data={data} />
+  );
+
+  // Once open it moves out of the terminal, which is hidden behind it
   return (
     <>
       <TypedCommand id={`run-${fileName}`} slugPath={slugPath} command={fileName} onDone={launch}>
         <div />
       </TypedCommand>
-      {!isStatic && (
-        <GotyScreen open={open} onExit={close} exitHref={toHref(slugPath)} title={fileName} data={data} />
-      )}
+      {!isStatic && (open ? createPortal(screen, document.body) : screen)}
     </>
   );
 }
@@ -74,6 +78,19 @@ function GotyScreen({ open, onExit, exitHref, title, data }: ScreenProps) {
     setYear(next);
     screenRef.current?.scrollTo(0, 0);
   };
+
+  // Hide the terminal so the page has nothing to scroll, and start at the top
+  useLayoutEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    root.setAttribute("data-fullscreen", "");
+    window.scrollTo(0, 0);
+    screenRef.current?.scrollTo(0, 0);
+    return () => {
+      root.removeAttribute("data-fullscreen");
+      window.scrollTo(0, root.scrollHeight); // back to the prompt
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
