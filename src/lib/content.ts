@@ -1,5 +1,6 @@
 import fs from "fs";
 import path from "path";
+import { GotyData } from "./goty";
 
 export interface FileEntry {
   name: string;       // 8.3 DOS name e.g. "HELLO~1.TXT"
@@ -81,6 +82,17 @@ export function getDirListing(slugPath: string = ""): DirListing | null {
         date,
         time,
       });
+    } else if (item.endsWith(".json")) {
+      // Data behind a program: goty.json is listed as GOTY.EXE
+      const base = item.replace(/\.json$/, "");
+      entries.push({
+        name: toDos83(base, "EXE"),
+        slug: base.toLowerCase(),
+        type: "file",
+        size: stat.size,
+        date,
+        time,
+      });
     } else if (item.endsWith(".lnk")) {
       const base = item.replace(/\.lnk$/, "");
       const url = fs.readFileSync(itemPath, "utf-8").trim();
@@ -121,13 +133,24 @@ export function getFileContent(slugPath: string): FileContent | null {
   };
 }
 
+/** Read a program's name and data by slug path. */
+export function getProgram(slugPath: string): { name: string; data: GotyData } | null {
+  const fullPath = path.join(CONTENT_DIR, `${slugPath}.json`);
+  if (!fs.existsSync(fullPath)) return null;
+  return {
+    name: toDos83(path.basename(slugPath), "EXE"),
+    data: JSON.parse(fs.readFileSync(fullPath, "utf-8")),
+  };
+}
+
 /** Check if a slug path is a valid content route. */
 export function isValidPath(slugPath: string): boolean {
   if (!slugPath) return true; // root
   const dirPath = path.join(CONTENT_DIR, slugPath);
   const mdPath = path.join(CONTENT_DIR, slugPath + ".md");
   const ansiPath = path.join(CONTENT_DIR, slugPath + ".ans");
-  return fs.existsSync(dirPath) || fs.existsSync(mdPath) || fs.existsSync(ansiPath);
+  const programPath = path.join(CONTENT_DIR, slugPath + ".json");
+  return [dirPath, mdPath, ansiPath, programPath].some((p) => fs.existsSync(p));
 }
 
 /** Walk all content paths for static generation. */
@@ -143,8 +166,8 @@ export function getAllPaths(): string[] {
       if (fs.statSync(full).isDirectory()) {
         paths.push(rel);
         walk(rel);
-      } else if (item.endsWith(".md") || item.endsWith(".ans")) {
-        paths.push(rel.replace(/\.(md|ans)$/, ""));
+      } else if (/\.(md|ans|json)$/.test(item)) {
+        paths.push(rel.replace(/\.(md|ans|json)$/, ""));
       }
       // .lnk files don't get their own routes — they link externally
     }

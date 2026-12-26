@@ -59,3 +59,11 @@ This layout was checked in actual 320px and 390px viewports.
 Mobile framing uses a single fixed 3px CSS double border. The scaled header and
 illustration crop their ANSI frame cells, so art, copy and wishlist edges stay
 aligned even at fractional phone scale factors. Desktop retains the ANSI frame.
+
+## GOTY.EXE
+
+`content/gaming/goty.json` is listed as `GOTY.EXE` and opens at `/gaming/goty`.
+To add a year, add a key such as `"2027"` with its categories. The app opens on
+the newest year and the year bar wraps as it grows. The first game in each
+category is the winner. `"disappointment": true` turns a category red, an empty
+`games` list shows `---`, and a text score such as `"???"` is shown as written.

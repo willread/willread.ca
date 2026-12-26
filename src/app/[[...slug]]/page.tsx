@@ -1,10 +1,12 @@
 import { notFound } from "next/navigation";
 import { Metadata } from "next";
-import { getDirListing, getFileContent, getAllPaths } from "@/lib/content";
+import { getDirListing, getFileContent, getProgram, getAllPaths } from "@/lib/content";
+import { gotyYears } from "@/lib/goty";
 import { toDosPath, parentSlug } from "@/lib/dos";
 import DirListing from "@/components/DirListing";
 import ClickableDir from "@/components/ClickableDir";
 import FileView from "@/components/FileView";
+import GotyApp from "@/components/GotyApp";
 import TerminalBlock from "@/components/TerminalBlock";
 
 interface Props {
@@ -37,6 +39,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     return { title, description };
   }
 
+  const program = getProgram(slugPath);
+  if (program) {
+    const years = gotyYears(program.data);
+    return {
+      title: `will://${slugPath}.exe`,
+      description: `Game of the year lists, ${years[years.length - 1]} to ${years[0]}`,
+    };
+  }
+
   const dir = getDirListing(slugPath);
   if (dir) {
     const title = `will://${slugPath}`;
@@ -61,6 +72,16 @@ export default async function Page({ params }: Props) {
         {parentDir && (
           <ClickableDir slugPath={fileParent} entries={parentDir.entries} parentSlug={grandparent} />
         )}
+      </TerminalBlock>
+    );
+  }
+
+  // Program — types its name, then takes over the screen
+  const program = getProgram(slugPath);
+  if (program) {
+    return (
+      <TerminalBlock id={`run:${slugPath}`}>
+        <GotyApp slugPath={parentSlug(slugPath) ?? ""} fileName={program.name} data={program.data} />
       </TerminalBlock>
     );
   }

@@ -1,0 +1,265 @@
+{
+  "2026": [
+    {
+      "category": "Best 2026 AAA",
+      "games": [
+        {"title": "Grand Theft Auto 6", "platform": "PS5", "score": 5.0},
+        {"title": "The Legend of Zelda: Ocarina of Time Remake", "platform": "Switch 2", "score": 5.0},
+        {"title": "Forza Horizon 6", "platform": "XBSX", "score": 4.5},
+        {"title": "Control Resonant", "platform": "PS5", "score": 4.5},
+        {"title": "Pokemon Pokopia", "platform": "Switch 2", "score": 5.0},
+        {"title": "Saros", "platform": "PS5", "score": 5.0},
+        {"title": "Metroid Prime 4", "platform": "Switch 2", "score": 4.5},
+        {"title": "Star Fox", "platform": "Switch 2", "score": 4.5},
+        {"title": "Gothic Remake", "platform": "PC", "score": 4.0}
+      ]
+    },
+    {
+      "category": "Best 2026 Indie",
+      "games": []
+    },
+    {
+      "category": "Best AAA Backlog",
+      "games": [
+        {"title": "Zelda Breath of the Wild", "platform": "Switch 2", "score": 5.0},
+        {"title": "Kirby Air Riders", "platform": "Switch 2", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best Indie Backlog",
+      "games": [
+        {"title": "Skate Story", "platform": "PS5", "score": 4.5},
+        {"title": "El Paso Elsewhere", "platform": "PC", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best Retro",
+      "games": [
+        {"title": "Policenauts", "platform": "Saturn", "score": 5.0},
+        {"title": "Quake", "platform": "PC", "score": 5.0},
+        {"title": "Descent Freespace", "platform": "PC", "score": 4.5},
+        {"title": "Max Payne 2", "platform": "PC", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best Mod",
+      "games": [
+        {"title": "Eye Juice", "platform": "PC", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best DLC / Expansion",
+      "games": [
+        {"title": "Diablo IV: Lord of Hatred", "platform": "XBSX", "score": 4.5}
+      ]
+    }
+  ],
+  "2025": [
+    {
+      "category": "Best 2025 AAA",
+      "games": [
+        {"title": "Silent Hill F", "platform": "PS5", "score": 5.0},
+        {"title": "Donkey Kong Bananza", "platform": "Switch 2", "score": 5.0},
+        {"title": "Super Mario Galaxy 1 & 2", "platform": "Switch", "score": 5.0},
+        {"title": "Mario Kart World", "platform": "Switch 2", "score": 5.0},
+        {"title": "Doom: The Dark Ages", "platform": "XBSX", "score": 4.5},
+        {"title": "Indiana Jones & The Great Circle", "platform": "XBSX", "score": 4.5},
+        {"title": "Avowed", "platform": "XBSX", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best 2025 Indie",
+      "games": [
+        {"title": "Deltarune (Chapter 1-4)", "platform": "Switch", "score": 5.0},
+        {"title": "Ball x Pit", "platform": "PC", "score": 5.0},
+        {"title": "Old Skies", "platform": "PC", "score": 5.0},
+        {"title": "Clair Obscur Expedition 33", "platform": "XBSX", "score": 4.5},
+        {"title": "Keeper", "platform": "XBSX", "score": 4.5},
+        {"title": "System Shock 2: 25th Anniversary Remaster", "platform": "PC", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best AAA Backlog",
+      "games": [
+        {"title": "Astro Bot", "platform": "PS5", "score": 5.0},
+        {"title": "Resident Evil 4 Remake", "platform": "PC", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best Indie Backlog",
+      "games": [
+        {"title": "Lorelei and the Laser Eyes", "platform": "PC", "score": 5.0},
+        {"title": "Thank Goodness You're Here", "platform": "PC", "score": 4.5},
+        {"title": "The Whiteout", "platform": "Playdate", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best Retro",
+      "games": [
+        {"title": "Metal Gear Solid 2", "platform": "Xbox", "score": 5.0},
+        {"title": "The Orange Box", "platform": "XB360", "score": 5.0},
+        {"title": "Halo 2 Steelbook", "platform": "Xbox", "score": 5.0},
+        {"title": "9 The Last Resort", "platform": "PC", "score": 5.0},
+        {"title": "Death Gate", "platform": "PC", "score": 5.0},
+        {"title": "Pikmin 3", "platform": "WiiU", "score": 5.0},
+        {"title": "Max Payne", "platform": "PC", "score": 5.0},
+        {"title": "Descent II", "platform": "PC", "score": 5.0},
+        {"title": "Sonic 3 & Knuckles", "platform": "Genesis", "score": 5.0},
+        {"title": "Yoshi's Island", "platform": "SNES", "score": 5.0},
+        {"title": "Land of Illusion", "platform": "GG", "score": 5.0},
+        {"title": "Endless Ocean: Blue World", "platform": "Wii", "score": 5.0},
+        {"title": "Baldur's Gate II: Shadows of Amn", "platform": "PC", "score": 4.5},
+        {"title": "Toonstruck", "platform": "PC", "score": 4.5},
+        {"title": "Heretic & Hexen", "platform": "XBSX", "score": 4.5},
+        {"title": "Diablo III Ultimate Evil Edition w/ Reaper of Souls", "platform": "XB360", "score": 4.5},
+        {"title": "Kirby and the Rainbow Curse", "platform": "WiiU", "score": 4.5},
+        {"title": "Call of Duty", "platform": "PC", "score": 4.5},
+        {"title": "Brutal Legend", "platform": "PS3", "score": 4.5},
+        {"title": "Quake 4", "platform": "PC", "score": 4.5}
+      ]
+    }
+  ],
+  "2024": [
+    {
+      "category": "Best 2024 AAA",
+      "games": [
+        {"title": "Dragon Age: Veilguard", "platform": "PC", "score": 5.0},
+        {"title": "Final Fantasy VII Rebirth", "platform": "PS5", "score": 5.0},
+        {"title": "Silent Hill 2 Remake", "platform": "PS5", "score": 5.0},
+        {"title": "Indiana Jones & The Great Circle", "platform": "XBSX", "score": 4.5},
+        {"title": "Call of Duty Black Ops 6", "platform": "XBSX", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best 2024 Indie",
+      "games": [
+        {"title": "UFO 50", "platform": "PC", "score": 5.0},
+        {"title": "Fallout London", "platform": "PC", "score": 5.0},
+        {"title": "Still Wakes the Deep", "platform": "XBSX", "score": 4.5},
+        {"title": "Mars After Midnight", "platform": "Playdate", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best 2024 DLC",
+      "games": [
+        {"title": "Cyberpunk: Phantom Liberty", "platform": "XBONE", "score": 5.0},
+        {"title": "Alan Wake II: The Lake House", "platform": "PS5", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best AAA Backlog",
+      "games": [
+        {"title": "Alan Wake II", "platform": "PS5", "score": 5.0},
+        {"title": "Half Life Alyx", "platform": "PCVR", "score": 5.0},
+        {"title": "Pikmin 4", "platform": "Switch", "score": 5.0},
+        {"title": "Super Mario RPG Remake", "platform": "Switch", "score": 5.0},
+        {"title": "Mortal Kombat 1", "platform": "PC", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best Indie Backlog",
+      "games": [
+        {"title": "Ghost Trick", "platform": "PC", "score": 4.5},
+        {"title": "Neon White", "platform": "PC", "score": 5.0},
+        {"title": "Talos Principle 2", "platform": "PC", "score": 4.5},
+        {"title": "Ion Fury: Aftershock", "platform": "PC", "score": 5.0},
+        {"title": "Pick Pack Pup", "platform": "Playdate", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best Retro",
+      "games": [
+        {"title": "Super Mario Galaxy", "platform": "Wii", "score": 5.0},
+        {"title": "Metal Gear Solid", "platform": "GB", "score": 5.0},
+        {"title": "The Elder Scrolls IV Oblivion Shivering Isles", "platform": "PC", "score": 5.0},
+        {"title": "Powerslave (Exhumed) Remaster", "platform": "PC", "score": 5.0},
+        {"title": "Unreal Tournament 2019", "platform": "PC", "score": 5.0},
+        {"title": "MDK 2", "platform": "PC", "score": 5.0},
+        {"title": "God of War 3", "platform": "PS3", "score": 5.0},
+        {"title": "The Elder Scrolls IV Oblivion Knights of the Nine", "platform": "PC", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Biggest Disappointments",
+      "disappointment": true,
+      "games": [
+        {"title": "Flight Simulator 2024", "platform": "XBSX", "score": "???"},
+        {"title": "Dead Island 2", "platform": "XBSX", "score": 3.5},
+        {"title": "System Shock Remake", "platform": "PC", "score": 4.0},
+        {"title": "Animal Well", "platform": "PC", "score": 3.5}
+      ]
+    }
+  ],
+  "2023": [
+    {
+      "category": "Best 2023 AAA",
+      "games": [
+        {"title": "Final Fantasy XVI", "platform": "PS5", "score": 5.0},
+        {"title": "Legend of Zelda: Tears of the Kingdom", "platform": "Switch", "score": 5.0},
+        {"title": "Hi-Fi Rush", "platform": "Xbox", "score": 5.0},
+        {"title": "Super Mario Wonder", "platform": "Switch", "score": 5.0},
+        {"title": "Starfield", "platform": "Xbox", "score": 5.0},
+        {"title": "Diablo 4", "platform": "Xbox", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best 2023 Indie",
+      "games": [
+        {"title": "Cocoon", "platform": "Xbox", "score": 5.0},
+        {"title": "Amnesia: The Bunker", "platform": "Xbox", "score": 5.0},
+        {"title": "Pizza Tower", "platform": "PC", "score": 5.0},
+        {"title": "Jusant", "platform": "Xbox", "score": 5.0},
+        {"title": "Stray", "platform": "PS5", "score": 4.5},
+        {"title": "Tchia", "platform": "PS5", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best 2023 DLC",
+      "games": [
+        {"title": "Forza Horizon 5 Rally Adventure", "platform": "Xbox", "score": 5.0},
+        {"title": "Quake 2 Call of the Machine", "platform": "Xbox", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Best AAA Backlog",
+      "games": [
+        {"title": "Prey: Mooncrash", "platform": "PC", "score": 5.0},
+        {"title": "Metro Exodus", "platform": "PC", "score": 5.0},
+        {"title": "Spider-Man", "platform": "PC", "score": 5.0},
+        {"title": "Resident Evil Village", "platform": "PC", "score": 5.0},
+        {"title": "Resident Evil 3 Remake", "platform": "PC", "score": 4.5},
+        {"title": "Captain Toad Treasure Tracker", "platform": "Switch", "score": 4.5},
+        {"title": "Spider-Man Miles Morales", "platform": "PS5", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best Indie Backlog",
+      "games": [
+        {"title": "Iron Lung", "platform": "PC", "score": 5.0},
+        {"title": "Solar Ash", "platform": "Xbox", "score": 4.5},
+        {"title": "The Hex", "platform": "PC", "score": 4.5},
+        {"title": "Norco", "platform": "Xbox", "score": 4.5},
+        {"title": "A Short Hike", "platform": "Xbox", "score": 4.5}
+      ]
+    },
+    {
+      "category": "Best Retro",
+      "games": [
+        {"title": "Quake 2 N64", "platform": "Xbox", "score": 4.5},
+        {"title": "Heretic II", "platform": "PC", "score": 4.5},
+        {"title": "Super Mario Land", "platform": "Game Boy", "score": 5.0},
+        {"title": "Kirby 2 (Jap)", "platform": "Game Boy", "score": 4.5},
+        {"title": "John Saul's Blackstone Chronicles", "platform": "PC", "score": 5.0}
+      ]
+    },
+    {
+      "category": "Biggest Disappointments",
+      "disappointment": true,
+      "games": [
+        {"title": "Street Fighter 6", "platform": "PS5", "score": 4.0},
+        {"title": "System Shock", "platform": "PC", "score": 3.5},
+        {"title": "Like a Dragon Ishin", "platform": "Xbox", "score": 3.5}
+      ]
+    }
+  ]
+}

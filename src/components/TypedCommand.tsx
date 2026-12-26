@@ -10,6 +10,7 @@ interface Props {
   command: string;
   children: ReactNode;
   speed?: number;
+  onDone?: () => void;
 }
 
 // line-height 1.3 * 22px = 28.6px
@@ -21,6 +22,7 @@ export default function TypedCommand({
   command,
   children,
   speed = 50,
+  onDone,
 }: Props) {
   const { register, complete, activeIndex, isStatic } = useCommandQueue();
   const myIndex = useMemo(() => register(id), [id, register]);
@@ -62,6 +64,7 @@ export default function TypedCommand({
               setRevealHeight(null);
               setPhase("done");
               complete(myIndex);
+              onDone?.();
               return;
             }
 
@@ -74,6 +77,7 @@ export default function TypedCommand({
                 setRevealHeight(null);
                 setPhase("done");
                 complete(myIndex);
+                onDone?.();
               } else {
                 setRevealHeight(currentHeight);
               }

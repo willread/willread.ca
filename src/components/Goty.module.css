@@ -1,0 +1,154 @@
+.screen {
+  --ink: #17151a;
+  --grey: #57505f;
+  --light: #8b8296;
+  --gold: #ffd34d;
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+  display: flex;
+  flex-direction: column;
+  outline: none;
+  background: var(--ink);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+}
+.screen[hidden] { display: none; }
+
+.main {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 1360px;
+  margin: 0 auto;
+  padding: 26px 24px;
+}
+
+.frame {
+  flex: 1 0 auto;
+  position: relative;
+  border: 6px double var(--light);
+  padding: 34px 34px 38px 26px;
+  background: repeating-conic-gradient(#25212b 0 25%, transparent 0 50%) 0 0 / 4px 4px #1c1920;
+}
+
+.title { position: absolute; top: -17px; left: 0; right: 0; text-align: center; }
+.title span { background: var(--ink); padding: 0 1ch; }
+
+.heading { max-width: 860px; margin: 0 auto 36px; }
+.logo { display: block; width: 100%; }
+.glint { fill: var(--gold); animation: glint 6s linear infinite; }
+
+.columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
+.column { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+
+.box {
+  --line: var(--gold);
+  position: relative;
+  padding: 20px 8px 10px;
+  border: 2px solid var(--line);
+  background: var(--ink);
+  box-shadow: 10px 10px 0 #000;
+  animation: open 0.32s steps(8) backwards;
+}
+.bad { --line: #ff6a4d; }
+.box h2 {
+  position: absolute;
+  top: -15px;
+  left: 10px;
+  padding: 0 1ch;
+  background: var(--ink);
+  color: var(--line);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+.box ol { list-style: none; }
+
+.winner {
+  display: flex;
+  gap: 1.5ch;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 6px;
+  padding: 8px;
+  background: var(--line);
+  color: #000;
+  animation: flash 0.5s step-end backwards;
+}
+.winnerName { min-width: 0; font-size: 34px; line-height: 0.95; text-wrap: balance; }
+.winnerScore { flex: none; padding-bottom: 3px; white-space: pre; }
+
+.row { display: flex; align-items: flex-end; padding: 5px 8px; animation: print 0.22s steps(14) backwards; }
+.name { min-width: 0; text-wrap: balance; }
+.leader {
+  flex: 1 1 2ch;
+  min-width: 2ch;
+  height: 1em;
+  margin: 0 0.5ch;
+  background: radial-gradient(circle, #6d6579 1.5px, transparent 1.6px) left bottom 4px / 1ch 4px repeat-x;
+}
+.platform { flex: none; color: #c3bacf; }
+.score { flex: 0 0 4ch; text-align: right; }
+.none { padding: 5px 8px; color: #c3bacf; }
+
+.bar {
+  position: sticky;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  gap: 6px;
+  padding: 6px 24px;
+  border-top: 3px solid var(--light);
+  background: var(--grey);
+}
+/* wraps into even columns as years are added; Exit keeps its place */
+.years { flex: 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 6px; }
+.key { display: flex; align-items: center; min-height: 48px; background: var(--light); color: #000; cursor: pointer; }
+.key[aria-pressed="true"] { background: var(--gold); }
+.key:focus-visible { outline: 3px solid #fff; outline-offset: -3px; }
+.exit { flex: 0 0 150px; }
+.hint { align-self: stretch; display: flex; align-items: center; padding: 0 14px; background: var(--ink); color: #fff; }
+.label { flex: 1; text-align: center; }
+
+@media (hover: hover) {
+  .row:hover { background: #3a3542; }
+  .key:hover { filter: brightness(1.18); }
+}
+
+@media (max-width: 639px) {
+  .main { padding: 16px 8px; }
+  .frame { padding: 26px 12px 24px 10px; }
+  .heading { margin-bottom: 32px; }
+  .column { gap: 32px; }
+  .winnerName { font-size: 30px; }
+  .bar { gap: 4px; padding: 6px; }
+  .years { grid-template-columns: repeat(auto-fit, minmax(54px, 1fr)); gap: 4px; }
+  .exit { flex-basis: 54px; }
+  .hint { display: none; }
+}
+
+@keyframes open { from { clip-path: inset(50% 50%); } to { clip-path: inset(-14px); } }
+@keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes flash {
+  0% { background: var(--ink); color: var(--ink); }
+  20%, 60% { background: #fff; color: #000; }
+  40% { background: var(--grey); color: #fff; }
+}
+@keyframes glint {
+  0%, 84%, 100% { fill: #ffd34d; }
+  88%, 94% { fill: #ffe9a0; }
+  91% { fill: #fff; }
+  97% { fill: #e09a2b; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .screen * { animation: none; }
+}
