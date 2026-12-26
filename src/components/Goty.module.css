@@ -25,7 +25,7 @@
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 1360px;
+  max-width: 1100px;
   margin: 0 auto;
   padding: 26px 24px;
 }
@@ -43,7 +43,7 @@
 
 .heading { max-width: 860px; margin: 0 auto 36px; }
 .logo { display: block; width: 100%; }
-.glint { fill: var(--gold); animation: glint 6s linear infinite; }
+.glint { fill: var(--gold); animation: glint 6s step-end infinite; }
 
 .columns { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 36px; align-items: start; }
 .column { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
@@ -55,7 +55,10 @@
   border: 2px solid var(--line);
   background: var(--ink);
   box-shadow: 10px 10px 0 #000;
-  animation: open 0.32s steps(8) backwards;
+  /* the extra 14px takes in the title and shadow */
+  --reach: calc((50% + 14px) * var(--drawn));
+  clip-path: inset(calc(50% - round(up, var(--reach), 1em)) calc(50% - round(up, var(--reach), 1ch)));
+  animation: draw 0.5s linear backwards;
 }
 .bad { --line: #ff6a4d; }
 .box h2 {
@@ -86,7 +89,13 @@
 .winnerName { min-width: 0; font-size: 34px; line-height: 0.95; text-wrap: balance; }
 .winnerScore { flex: none; padding-bottom: 3px; white-space: pre; }
 
-.row { display: flex; align-items: flex-end; padding: 5px 8px; animation: print 0.22s steps(14) backwards; }
+.row {
+  display: flex;
+  align-items: flex-end;
+  padding: 5px 8px;
+  clip-path: inset(0 calc(100% - 8px - round(up, (100% - 8px) * var(--drawn), 1ch)) 0 0);
+  animation: draw 0.8s linear backwards;
+}
 .name { min-width: 0; text-wrap: balance; }
 .leader {
   flex: 1 1 2ch;
@@ -135,8 +144,14 @@
   .hint { display: none; }
 }
 
-@keyframes open { from { clip-path: inset(50% 50%); } to { clip-path: inset(-14px); } }
-@keyframes print { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+/* Drawing animations run --drawn from 0 to 1 and round it to whole character cells,
+   so boxes grow and rows print one text block at a time. */
+@property --drawn {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 1;
+}
+@keyframes draw { from { --drawn: 0; } to { --drawn: 1; } }
 @keyframes flash {
   0% { background: var(--ink); color: var(--ink); }
   20%, 60% { background: #fff; color: #000; }

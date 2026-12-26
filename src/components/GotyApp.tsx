@@ -15,20 +15,19 @@ interface Props {
   data: GotyData;
 }
 
-const WIDE = "(min-width: 1080px)";
-const MEDIUM = "(min-width: 700px)";
+const TWO_COLUMNS = "(min-width: 700px)";
 
 function subscribeToWidth(onChange: () => void) {
-  const queries = [WIDE, MEDIUM].map((q) => window.matchMedia(q));
-  queries.forEach((q) => q.addEventListener("change", onChange));
-  return () => queries.forEach((q) => q.removeEventListener("change", onChange));
+  const query = window.matchMedia(TWO_COLUMNS);
+  query.addEventListener("change", onChange);
+  return () => query.removeEventListener("change", onChange);
 }
 
 function useColumnCount(): number {
   return useSyncExternalStore(
     subscribeToWidth,
-    () => (window.matchMedia(WIDE).matches ? 3 : window.matchMedia(MEDIUM).matches ? 2 : 1),
-    () => 3,
+    () => (window.matchMedia(TWO_COLUMNS).matches ? 2 : 1),
+    () => 2,
   );
 }
 
@@ -154,7 +153,7 @@ function CategoryBox({ category: { category, disappointment, games }, order }: {
             <span className={styles.winnerScore}>{winner.platform} {formatScore(winner.score)}</span>
           </li>
           {others.map((g, i) => (
-            <li key={g.title} className={styles.row} style={delay(start + 360 + i * 60)}>
+            <li key={g.title} className={styles.row} style={delay(start + 360 + i * 40)}>
               <span className={styles.name}>{g.title}</span>
               <span className={styles.leader} aria-hidden="true" />
               <span className={styles.platform}>{g.platform}</span>
