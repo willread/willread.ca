@@ -20,8 +20,9 @@ interface TerminalContextValue {
   currentDir: string;
   register: (id: string, content: ReactNode) => void;
   forceNav: () => void;
-  /** Set current directory and return the previous one (or null on first call) */
-  setCurrentDir: (dir: string) => string | null;
+  /** The directory before this navigation, or null if none has been listed yet */
+  getCurrentDir: () => string | null;
+  setCurrentDir: (dir: string) => void;
 }
 
 const TerminalContext = createContext<TerminalContextValue>({
@@ -30,26 +31,39 @@ const TerminalContext = createContext<TerminalContextValue>({
   currentDir: "",
   register: () => {},
   forceNav: () => {},
-  setCurrentDir: () => null,
+  getCurrentDir: () => null,
+  setCurrentDir: () => {},
 });
 
-// Module-level dir tracker (avoids ref-during-render issues in React 19)
-const _dirTracker = { current: "", hasSet: false };
+/**
+ * One page visit. Listings record the directory they were reached from here, so
+ * their copy in the scrollback repeats the same CD command.
+ */
+export interface Visit {
+  getCameFrom: () => string | null;
+  setCameFrom: (dir: string | null) => void;
+}
+
+export function createVisit(): Visit {
+  let cameFrom: string | null = null;
+  return {
+    getCameFrom: () => cameFrom,
+    setCameFrom: (dir) => { cameFrom = dir; },
+  };
+}
+
+export const VisitContext = createContext<Visit>({ getCameFrom: () => null, setCameFrom: () => {} });
 
 export function TerminalProvider({ children }: { children: ReactNode }) {
   const [history, setHistory] = useState<ReactNode[]>([]);
   const [navKey, setNavKey] = useState(0);
   const [currentDir, setCurrentDirState] = useState("");
 
-  const setCurrentDir = useCallback((dir: string): string | null => {
-    const prev = _dirTracker.current;
-    const isFirst = !_dirTracker.hasSet;
-    _dirTracker.hasSet = true;
-    _dirTracker.current = dir;
+  const dirRef = useRef<string | null>(null);
+  const getCurrentDir = useCallback(() => dirRef.current, []);
+  const setCurrentDir = useCallback((dir: string) => {
+    dirRef.current = dir;
     setCurrentDirState(dir);
-    if (isFirst) return null;
-    if (prev === dir) return null;
-    return prev;
   }, []);
 
   const currentRef = useRef<CurrentBlock | null>(null);
@@ -79,7 +93,7 @@ export function TerminalProvider({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <TerminalContext.Provider value={{ history, navKey, currentDir, register, forceNav, setCurrentDir }}>
+    <TerminalContext.Provider value={{ history, navKey, currentDir, register, forceNav, getCurrentDir, setCurrentDir }}>
       {children}
     </TerminalContext.Provider>
   );

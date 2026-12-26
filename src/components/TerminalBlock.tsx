@@ -1,7 +1,7 @@
 "use client";
 
-import { ReactNode, useEffect, useRef } from "react";
-import { useTerminal } from "@/lib/terminal";
+import { ReactNode, useEffect, useRef, useState } from "react";
+import { useTerminal, createVisit, VisitContext } from "@/lib/terminal";
 import { CommandQueue } from "@/lib/command-queue";
 
 let globalNavCounter = 0;
@@ -15,13 +15,15 @@ export default function TerminalBlock({ id, children }: Props) {
   const { register } = useTerminal();
   const wrapRef = useRef<HTMLDivElement>(null);
   const navIdRef = useRef<string | null>(null);
+  const [visit] = useState(createVisit);
+  const content = <VisitContext.Provider value={visit}>{children}</VisitContext.Provider>;
 
   useEffect(() => {
     // Reuse same navId for same base id (Strict Mode re-runs)
     if (!navIdRef.current || !navIdRef.current.startsWith(`${id}:`)) {
       navIdRef.current = `${id}:${++globalNavCounter}`;
     }
-    register(navIdRef.current, children);
+    register(navIdRef.current, content);
   }, [id]); // eslint-disable-line react-hooks/exhaustive-deps
 
   // Remove the SSR hide attribute once JS hydrates
@@ -31,7 +33,7 @@ export default function TerminalBlock({ id, children }: Props) {
 
   return (
     <div ref={wrapRef} data-terminal-hide="">
-      <CommandQueue>{children}</CommandQueue>
+      <CommandQueue>{content}</CommandQueue>
     </div>
   );
 }

@@ -1,11 +1,12 @@
 "use client";
 
+import { useContext, useLayoutEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { FileEntry } from "@/lib/content";
 import { toDosPath, toHref } from "@/lib/dos";
 import { useCommandQueue } from "@/lib/command-queue";
-import { useTerminal } from "@/lib/terminal";
+import { useTerminal, VisitContext } from "@/lib/terminal";
 import TypedCommand from "./TypedCommand";
 
 interface Props {
@@ -14,47 +15,34 @@ interface Props {
   parentSlug?: string;
 }
 
-// Cache CD command info per slugPath so React strict mode re-renders don't lose it.
-// Cleared when a new navigation happens (different slugPath).
-const _cdCache = new Map<string, { command: string | null; promptSlug: string }>();
+/** The CD command that leads from one directory to another, if there is one. */
+function cdCommandFor(from: string | null, to: string): string | null {
+  if (from === null || from === to) return null;
+  const depth = (slug: string) => slug.split("/").filter(Boolean).length;
+  if (depth(from) > depth(to)) return "CD ..";
+  if (depth(to) > depth(from)) return `CD ${to.split("/").pop()!.toUpperCase()}`;
+  return null;
+}
 
 const linkClass = "block cursor-pointer hover:bg-[rgba(85,255,85,0.2)] hover:text-black active:bg-[rgba(85,255,85,0.2)] active:text-[var(--dos-link)] transition-none";
 const linkStyle = { color: "var(--dos-link)" };
 
 export default function DirListing({ slugPath, entries, parentSlug }: Props) {
   const { isStatic } = useCommandQueue();
-  const { forceNav, setCurrentDir } = useTerminal();
+  const { forceNav, getCurrentDir, setCurrentDir } = useTerminal();
+  const { getCameFrom, setCameFrom } = useContext(VisitContext);
   const pathname = usePathname();
   const router = useRouter();
 
-  // Compute CD command from previous dir. Cache result so re-renders
-  // (including React strict mode) don't lose the CD command.
-  if (_cdCache.size > 0 && !_cdCache.has(slugPath)) {
-    _cdCache.clear(); // New navigation — clear old cache
-  }
-  if (!_cdCache.has(slugPath)) {
-    const prevDir = setCurrentDir(slugPath);
-    let command: string | null = null;
-    let promptSlug = "";
+  // Live listings read where we came from once; scrollback copies reuse that answer.
+  const [cameFrom] = useState(() => (isStatic ? getCameFrom() : getCurrentDir()));
+  const cdCommand = cdCommandFor(cameFrom, slugPath);
 
-    if (prevDir !== null) {
-      const fromDepth = prevDir ? prevDir.split("/").filter(Boolean).length : 0;
-      const toDepth = slugPath ? slugPath.split("/").filter(Boolean).length : 0;
-
-      if (fromDepth > toDepth) {
-        command = "CD ..";
-        promptSlug = prevDir;
-      } else if (toDepth > fromDepth) {
-        const dirName = slugPath.split("/").pop()?.toUpperCase();
-        if (dirName) {
-          command = `CD ${dirName}`;
-          promptSlug = prevDir;
-        }
-      }
-    }
-    _cdCache.set(slugPath, { command, promptSlug });
-  }
-  const { command: cdCommand, promptSlug: cdPromptSlug } = _cdCache.get(slugPath)!;
+  useLayoutEffect(() => {
+    if (isStatic) return;
+    setCameFrom(cameFrom);
+    setCurrentDir(slugPath);
+  }, [isStatic, setCameFrom, cameFrom, slugPath, setCurrentDir]);
 
   const dosPath = toDosPath(slugPath);
   const fileCount = entries.filter((e) => e.type !== "dir").length;
@@ -66,7 +54,7 @@ export default function DirListing({ slugPath, entries, parentSlug }: Props) {
   return (
     <>
       {cdCommand && (
-        <TypedCommand id={`cd-${slugPath}`} slugPath={cdPromptSlug} command={cdCommand}>
+        <TypedCommand id={`cd-${slugPath}`} slugPath={cameFrom ?? ""} command={cdCommand}>
           <div />
         </TypedCommand>
       )}
