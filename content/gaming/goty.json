@@ -5,6 +5,7 @@
       "games": [
         {"title": "Grand Theft Auto 6", "platform": "PS5", "score": 5.0},
         {"title": "The Legend of Zelda: Ocarina of Time Remake", "platform": "Switch 2", "score": 5.0},
+        {"title": "Ace Combat 8: Wings of Theve", "platform": "PS5", "score": 5.0},
         {"title": "Forza Horizon 6", "platform": "XBSX", "score": 4.5},
         {"title": "Control Resonant", "platform": "PS5", "score": 4.5},
         {"title": "Pokemon Pokopia", "platform": "Switch 2", "score": 5.0},
